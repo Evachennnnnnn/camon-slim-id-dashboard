@@ -39,8 +39,8 @@
 </div>
 <div class="section-title"><div><h2>搜索与考虑度承接</h2><p>判断“看见了”是否转化为主动了解与比较</p></div><span class="meta">示例数据 · 待接入搜索/调研数据</span></div>
 <div class="grid2">
-<div class="card panel"><div class="panel-head"><div><h3>CAMON Slim 相关搜索指数</h3><div class="hint">搜索兴趣指数 · 上市前基准 = 100</div></div><div class="legend"><span style="--c:#701f35">CAMON Slim</span><span style="--c:#c59b62">竞品品类均值</span></div></div><div class="chartbox short"><canvas id="searchChart"></canvas></div></div>
-<div class="card panel"><div class="panel-head"><div><h3>品牌考虑度 / 搜索承接</h3><div class="hint">品牌考虑人群规模与考虑率趋势</div></div><span class="chip">WEEKLY</span></div><div class="metricstrip"><div class="mini"><small>考虑度人群</small><b>1.26M</b></div><div class="mini"><small>考虑率</small><b>5.4%</b></div><div class="mini"><small>搜索点击</small><b>172K</b></div><div class="mini"><small>商品页 CTR</small><b>3.8%</b></div></div><div class="chartbox short"><canvas id="considerChart"></canvas></div></div>
+<div class="card panel"><div class="panel-head"><div><h3>TikTok Search SOV</h3><div class="hint">搜索声量份额趋势 · %</div></div><div class="legend"><span style="--c:#701f35">Search SOV</span><span style="--c:#c59b62">竞品品类均值</span></div></div><div class="chartbox short"><canvas id="searchChart"></canvas></div></div>
+<div class="card panel"><div class="panel-head"><div><h3>TikTok Consideration</h3><div class="hint">品牌考虑人群规模与考虑率趋势</div></div><span class="chip">WEEKLY</span></div><div class="metricstrip"><div class="mini"><small>考虑度人群</small><b>1.26M</b></div><div class="mini"><small>考虑率</small><b>5.4%</b></div><div class="mini"><small>搜索点击</small><b>172K</b></div><div class="mini"><small>商品页 CTR</small><b>3.8%</b></div></div><div class="chartbox short"><canvas id="considerChart"></canvas></div></div>
 </div>
 <div class="section-title"><div><h2>受众与讨论质量</h2><p>识别有效人群、关键词与用户反馈，不只看曝光量</p></div></div>
 <div class="split">
@@ -57,7 +57,7 @@ const days=['Jan 10','Jan 14','Jan 18','Jan 22','Jan 26','Jan 30','Feb 03','Feb 
 function line(id,labels,datasets,extra={}){const ctx=document.getElementById(id);new Chart(ctx,{type:'line',data:{labels,datasets:datasets.map(d=>({fill:false,tension:.34,borderWidth:2.4,pointRadius:2.5,pointHoverRadius:4,...d}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#432631',padding:10,displayColors:true,titleFont:{size:10},bodyFont:{size:10}}},scales:{x:{grid:{display:false},ticks:{color:C.text,font:{size:9},maxRotation:0,autoSkip:true}},y:{beginAtZero:true,grid:{color:C.grid},ticks:{color:C.text,font:{size:9},callback:v=>v+(extra.suffix||'%')}}}}});}
 line('googleChart',days,[{label:'Brand SOV',data:[1.1,1.4,1.6,2.0,2.3,2.7,3.1,3.4],borderColor:C.wine},{label:'Product SOV',data:[1.8,2.1,2.8,3.6,4.2,5.1,6.2,6.8],borderColor:C.rose}]);
 line('ttChart',days,[{label:'VV SOV',data:[1.1,1.5,2.1,2.3,2.9,3.4,4.1,4.6],borderColor:C.wine},{label:'Search SOV',data:[.5,.7,.8,1.1,1.3,1.6,1.8,2.1],borderColor:C.gold}]);
-line('searchChart',days,[{label:'CAMON Slim',data:[36,52,47,75,69,113,142,164],borderColor:C.wine,backgroundColor:'#701f3512',fill:true},{label:'Category benchmark',data:[75,79,83,80,86,91,88,95],borderColor:C.gold,borderDash:[5,4]}],{suffix:''});
-line('considerChart',days,[{label:'Consideration rate',data:[3.1,3.4,3.7,3.8,4.2,4.6,5.0,5.4],borderColor:C.rose}],{suffix:'%'});
+line('searchChart',days,[{label:'Search SOV',data:[0.5,0.7,0.8,1.1,1.3,1.6,1.8,2.1],borderColor:C.wine,backgroundColor:'#701f3512',fill:true},{label:'Category benchmark',data:[1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9],borderColor:C.gold,borderDash:[5,4]}],{suffix:'%'});
+line('considerChart',days,[{label:'Consideration rate',data:[3.1,3.4,3.7,3.8,4.2,4.6,5.0,5.4],borderColor:C.rose,backgroundColor:'#c87b8f12',fill:true}],{suffix:'%'});
 </script>
 </body></html>
